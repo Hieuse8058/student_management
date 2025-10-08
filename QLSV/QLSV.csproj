@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.SqlServer.Types.160.1000.6\build\net462\Microsoft.SqlServer.Types.props" Condition="Exists('..\packages\Microsoft.SqlServer.Types.160.1000.6\build\net462\Microsoft.SqlServer.Types.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{2C36B8E6-C67B-4139-B964-954A52B02EFB}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>QLSV</RootNamespace>
+    <AssemblyName>QLSV</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.ReportViewer.Common, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportViewer.Common.10.0.40219.1\lib\Microsoft.ReportViewer.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.DataVisualization, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportViewer.Common.10.0.40219.1\lib\Microsoft.ReportViewer.DataVisualization.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportViewer.Common.10.0.40219.1\lib\Microsoft.ReportViewer.ProcessingObjectModel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WinForms, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportViewer.WinForms.10.0.40219.1\lib\Microsoft.ReportViewer.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.SqlServer.Types, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.SqlServer.Types.160.1000.6\lib\net462\Microsoft.SqlServer.Types.dll</HintPath>
+    </Reference>
+    <Reference Include="System">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Core">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Windows.Forms.DataVisualization">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Xml.Linq">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.CSharp">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Data">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Deployment">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Drawing">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Net.Http">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Windows.Forms">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Xml">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="zxing, Version=0.16.10.0, Culture=neutral, PublicKeyToken=4e88037ac681fe60, processorArchitecture=MSIL">
+      <HintPath>..\packages\ZXing.Net.0.16.10\lib\net47\zxing.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="zxing.presentation, Version=0.16.10.0, Culture=neutral, PublicKeyToken=4e88037ac681fe60, processorArchitecture=MSIL">
+      <HintPath>..\packages\ZXing.Net.0.16.10\lib\net47\zxing.presentation.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BLL\BLL_DiemGiangVien.cs" />
+    <Compile Include="BLL\BLL_Diem.cs" />
+    <Compile Include="BLL\BLL_GiangVien.cs" />
+    <Compile Include="BLL\BLL_HocKyNamHoc.cs" />
+    <Compile Include="BLL\BLL_HocPhan.cs" />
+    <Compile Include="BLL\BLL_HocPhi.cs" />
+    <Compile Include="BLL\BLL_KhoaNganh.cs" />
+    <Compile Include="BLL\BLL_Lop.cs" />
+    <Compile Include="BLL\BLL_NguoiDung.cs" />
+    <Compile Include="BLL\BLL_SinhVien.cs" />
+    <Compile Include="DAL\DAL_Diem.cs" />
+    <Compile Include="DAL\DAL_DiemGiangVien.cs" />
+    <Compile Include="DAL\DAL_GiangVien.cs" />
+    <Compile Include="DAL\DAL_HocKyNamHoc.cs" />
+    <Compile Include="DAL\DAL_HocPhan.cs" />
+    <Compile Include="DAL\DAL_HocPhi.cs" />
+    <Compile Include="DAL\DAL_KhoaNganh.cs" />
+    <Compile Include="DAL\DAL_Lop.cs" />
+    <Compile Include="DAL\DAL_NguoiDung.cs" />
+    <Compile Include="DAL\DAL_SinhVien.cs" />
+    <Compile Include="DAL\KetNoiCSDL.cs" />
+    <Compile Include="DTO\DTO_GiangVien.cs" />
+    <Compile Include="DTO\DTO_HocKy.cs" />
+    <Compile Include="DTO\DTO_HocPhan.cs" />
+    <Compile Include="DTO\DTO_Khoa.cs" />
+    <Compile Include="DTO\DTO_Lop.cs" />
+    <Compile Include="DTO\DTO_MonHoc.cs" />
+    <Compile Include="DTO\DTO_Nganh.cs" />
+    <Compile Include="DTO\DTO_NguoiDung.cs" />
+    <Compile Include="DTO\DTO_SinhVien.cs" />
+    <Compile Include="GUI\GiaoVu\GV_KhoaNganh.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\GiaoVu\GV_KhoaNganh.Designer.cs">
+      <DependentUpon>GV_KhoaNganh.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\Chung\GUI_DangNhap.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\Chung\GUI_DangNhap.Designer.cs">
+      <DependentUpon>GUI_DangNhap.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\Chung\GUI_DoiMatKhau.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\Chung\GUI_DoiMatKhau.Designer.cs">
+      <DependentUpon>GUI_DoiMatKhau.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\GUI_GiangVien.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\GUI_GiangVien.Designer.cs">
+      <DependentUpon>GUI_GiangVien.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\GiaoVu\GV_Diem.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\GiaoVu\GV_Diem.Designer.cs">
+      <DependentUpon>GV_Diem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\GiaoVu\GUI_GiaoVu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\GiaoVu\GUI_GiaoVu.Designer.cs">
+      <DependentUpon>GUI_GiaoVu.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\GiaoVu\GV_SinhVien.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\GiaoVu\GV_SinhVien.Designer.cs">
+      <DependentUpon>GV_SinhVien.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\GiaoVu\GV_GiangVien.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\GiaoVu\GV_GiangVien.Designer.cs">
+      <DependentUpon>GV_GiangVien.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\GiaoVu\GV_HocPhan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\GiaoVu\GV_HocPhan.Designer.cs">
+      <DependentUpon>GV_HocPhan.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\GiaoVu\GV_Lop.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\GiaoVu\GV_Lop.Designer.cs">
+      <DependentUpon>GV_Lop.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\SinhVien\GUI_SinhVien.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\SinhVien\GUI_SinhVien.Designer.cs">
+      <DependentUpon>GUI_SinhVien.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\Chung\GUI_ThongTinChiTiet.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\Chung\GUI_ThongTinChiTiet.Designer.cs">
+      <DependentUpon>GUI_ThongTinChiTiet.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\SinhVien\SV_DangKyMonHoc.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\SinhVien\SV_DangKyMonHoc.Designer.cs">
+      <DependentUpon>SV_DangKyMonHoc.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\SinhVien\SV_Diem.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\SinhVien\SV_Diem.Designer.cs">
+      <DependentUpon>SV_Diem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\SinhVien\SV_ThanhToanHocPhi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\SinhVien\SV_ThanhToanHocPhi.Designer.cs">
+      <DependentUpon>SV_ThanhToanHocPhi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\SinhVien\SV_XemThoiKhoaBieu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\SinhVien\SV_XemThoiKhoaBieu.Designer.cs">
+      <DependentUpon>SV_XemThoiKhoaBieu.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Utilities\ThanhToanQRService.cs" />
+    <EmbeddedResource Include="GUI\GiaoVu\GV_GiangVien.resx">
+      <DependentUpon>GV_GiangVien.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\GiaoVu\GV_HocPhan.resx">
+      <DependentUpon>GV_HocPhan.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\GiaoVu\GV_KhoaNganh.resx">
+      <DependentUpon>GV_KhoaNganh.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\Chung\GUI_DangNhap.resx">
+      <DependentUpon>GUI_DangNhap.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\GiaoVu\GUI_GiaoVu.resx">
+      <DependentUpon>GUI_GiaoVu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\GiaoVu\GV_SinhVien.resx">
+      <DependentUpon>GV_SinhVien.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\GiaoVu\GV_Diem.resx">
+      <DependentUpon>GV_Diem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\GiaoVu\GV_Lop.resx">
+      <DependentUpon>GV_Lop.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\Chung\GUI_DoiMatKhau.resx">
+      <DependentUpon>GUI_DoiMatKhau.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\GUI_GiangVien.resx">
+      <DependentUpon>GUI_GiangVien.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\SinhVien\GUI_SinhVien.resx">
+      <DependentUpon>GUI_SinhVien.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\Chung\GUI_ThongTinChiTiet.resx">
+      <DependentUpon>GUI_ThongTinChiTiet.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\SinhVien\SV_DangKyMonHoc.resx">
+      <DependentUpon>SV_DangKyMonHoc.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\SinhVien\SV_Diem.resx">
+      <DependentUpon>SV_Diem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\SinhVien\SV_ThanhToanHocPhi.resx">
+      <DependentUpon>SV_ThanhToanHocPhi.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\SinhVien\SV_XemThoiKhoaBieu.resx">
+      <DependentUpon>SV_XemThoiKhoaBieu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <SubType>Designer</SubType>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Screenshot 2025-09-06 120828.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\500919975_2442571056127203_1145181212159054775_n.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Artboard-2%408x-copy-2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\anh-the-2023.jpg" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.SqlServer.Types.160.1000.6\build\net462\Microsoft.SqlServer.Types.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.SqlServer.Types.160.1000.6\build\net462\Microsoft.SqlServer.Types.props'))" />
+  </Target>
+</Project>
